@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Jan 12, 2026 at 06:36 PM
--- Server version: 5.7.40
--- PHP Version: 7.4.33
+-- Generation Time: Feb 06, 2026 at 06:54 PM
+-- Server version: 8.4.7
+-- PHP Version: 8.3.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -29,16 +29,17 @@ SET time_zone = "+00:00";
 
 DROP TABLE IF EXISTS `admin_users_mmp`;
 CREATE TABLE IF NOT EXISTS `admin_users_mmp` (
-  `au_id` int(12) NOT NULL AUTO_INCREMENT,
-  `au_name` char(100) NOT NULL,
   `au_email` varchar(200) NOT NULL,
-  `au_password` varchar(255) NOT NULL,
-  `au_status` int(11) DEFAULT NULL COMMENT '1-active,2-inactive',
-  `au_who` text NOT NULL,
-  `au_del` int(11) DEFAULT NULL COMMENT '1-delete,2-notdelete',
+  `au_id` int NOT NULL AUTO_INCREMENT,
+  `au_name` char(100) COLLATE utf8mb4_general_ci NOT NULL,
+  `au_email` varchar(200) COLLATE utf8mb4_general_ci NOT NULL,
+  `au_password` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `au_status` int DEFAULT NULL COMMENT '1-active,2-inactive',
+  `au_who` text COLLATE utf8mb4_general_ci NOT NULL,
+  `au_del` int DEFAULT NULL COMMENT '1-delete,2-notdelete',
   `au_created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`au_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `admin_users_mmp`
@@ -55,13 +56,13 @@ INSERT INTO `admin_users_mmp` (`au_id`, `au_name`, `au_email`, `au_password`, `a
 
 DROP TABLE IF EXISTS `announcement_document_mmp`;
 CREATE TABLE IF NOT EXISTS `announcement_document_mmp` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `news_id` int(11) NOT NULL,
-  `url` varchar(50) NOT NULL,
-  `filename` varchar(50) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `news_id` int NOT NULL,
+  `url` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `filename` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `announcement_document_mmp`
@@ -81,16 +82,16 @@ INSERT INTO `announcement_document_mmp` (`id`, `news_id`, `url`, `filename`, `cr
 
 DROP TABLE IF EXISTS `announcement_mmp`;
 CREATE TABLE IF NOT EXISTS `announcement_mmp` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `date` varchar(25) NOT NULL,
-  `title` varchar(255) NOT NULL,
-  `newsfeed` varchar(255) NOT NULL,
-  `description` varchar(255) NOT NULL,
-  `added_id` varchar(20) DEFAULT NULL,
-  `added_by` varchar(25) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `date` varchar(25) COLLATE utf8mb4_general_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `newsfeed` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `description` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `added_id` varchar(20) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `added_by` varchar(25) COLLATE utf8mb4_general_ci DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `announcement_mmp`
@@ -111,20 +112,20 @@ INSERT INTO `announcement_mmp` (`id`, `date`, `title`, `newsfeed`, `description`
 
 DROP TABLE IF EXISTS `applicants_mmp`;
 CREATE TABLE IF NOT EXISTS `applicants_mmp` (
-  `a_id` int(11) NOT NULL AUTO_INCREMENT,
-  `a_full_name` char(191) NOT NULL,
-  `a_email` varchar(191) NOT NULL,
-  `a_contact` varchar(191) NOT NULL,
-  `a_resume` varchar(191) NOT NULL,
-  `a_cover_letter` varchar(191) NOT NULL,
-  `a_job_or_intern` int(11) DEFAULT NULL COMMENT '1-job,2-intern',
-  `a_job_intern_ids` int(11) NOT NULL,
-  `a_desc` longtext,
-  `a_status` int(11) DEFAULT '1' COMMENT '1-processing,2-hired,3-rejected',
-  `a_refered_by` text,
+  `a_id` int NOT NULL AUTO_INCREMENT,
+  `a_full_name` char(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `a_email` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `a_contact` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `a_resume` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `a_cover_letter` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `a_job_or_intern` int DEFAULT NULL COMMENT '1-job,2-intern',
+  `a_job_intern_ids` int NOT NULL,
+  `a_desc` longtext COLLATE utf8mb4_general_ci,
+  `a_status` int DEFAULT '1' COMMENT '1-processing,2-hired,3-rejected',
+  `a_refered_by` text COLLATE utf8mb4_general_ci,
   `a_created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`a_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `applicants_mmp`
@@ -143,12 +144,12 @@ INSERT INTO `applicants_mmp` (`a_id`, `a_full_name`, `a_email`, `a_contact`, `a_
 
 DROP TABLE IF EXISTS `attendance_p_a_mmp`;
 CREATE TABLE IF NOT EXISTS `attendance_p_a_mmp` (
-  `a_id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `a_e_id` int(11) NOT NULL,
+  `a_id` bigint NOT NULL AUTO_INCREMENT,
+  `a_e_id` int NOT NULL,
   `a_date` date NOT NULL,
-  `a_status` int(11) NOT NULL,
+  `a_status` int NOT NULL,
   PRIMARY KEY (`a_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `attendance_p_a_mmp`
@@ -181,15 +182,15 @@ INSERT INTO `attendance_p_a_mmp` (`a_id`, `a_e_id`, `a_date`, `a_status`) VALUES
 
 DROP TABLE IF EXISTS `calendar_mmp`;
 CREATE TABLE IF NOT EXISTS `calendar_mmp` (
-  `c_id` int(11) NOT NULL AUTO_INCREMENT,
+  `c_id` int NOT NULL AUTO_INCREMENT,
   `c_start_date` date NOT NULL,
   `c_end_date` date NOT NULL,
-  `c_title` varchar(191) NOT NULL,
-  `c_description` longtext NOT NULL,
-  `c_status` int(11) NOT NULL DEFAULT '1' COMMENT '1-active, 2-Inactive',
+  `c_title` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `c_description` longtext COLLATE utf8mb4_general_ci NOT NULL,
+  `c_status` int NOT NULL DEFAULT '1' COMMENT '1-active, 2-Inactive',
   `c_created_at` timestamp NOT NULL,
   PRIMARY KEY (`c_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `calendar_mmp`
@@ -206,12 +207,12 @@ INSERT INTO `calendar_mmp` (`c_id`, `c_start_date`, `c_end_date`, `c_title`, `c_
 
 DROP TABLE IF EXISTS `department_type_mmp`;
 CREATE TABLE IF NOT EXISTS `department_type_mmp` (
-  `dept_id` int(11) NOT NULL AUTO_INCREMENT,
-  `dept_name` char(50) NOT NULL,
-  `dept_status` int(11) NOT NULL DEFAULT '1' COMMENT '1-Active,2-In-active',
+  `dept_id` int NOT NULL AUTO_INCREMENT,
+  `dept_name` char(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `dept_status` int NOT NULL DEFAULT '1' COMMENT '1-Active,2-In-active',
   `dept_created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`dept_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `department_type_mmp`
@@ -231,41 +232,41 @@ INSERT INTO `department_type_mmp` (`dept_id`, `dept_name`, `dept_status`, `dept_
 
 DROP TABLE IF EXISTS `employees_mmp`;
 CREATE TABLE IF NOT EXISTS `employees_mmp` (
-  `emp_id` int(11) NOT NULL AUTO_INCREMENT,
-  `emp_dept_id` int(11) DEFAULT NULL,
-  `emp_type_id` int(11) DEFAULT NULL,
-  `emp_eid` varchar(50) DEFAULT NULL,
-  `emp_name` char(121) NOT NULL,
-  `emp_gender` int(11) DEFAULT NULL COMMENT '1-Male.2-Female,3-others',
-  `emp_email` varchar(50) NOT NULL,
-  `emp_password` varchar(50) NOT NULL,
-  `emp_mobile` varchar(50) DEFAULT NULL,
+  `emp_id` int NOT NULL AUTO_INCREMENT,
+  `emp_dept_id` int DEFAULT NULL,
+  `emp_type_id` int DEFAULT NULL,
+  `emp_eid` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_name` char(121) COLLATE utf8mb4_general_ci NOT NULL,
+  `emp_gender` int DEFAULT NULL COMMENT '1-Male.2-Female,3-others',
+  `emp_email` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `emp_password` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `emp_mobile` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
   `emp_dob` date DEFAULT NULL,
-  `emp_fathername` char(121) DEFAULT NULL,
-  `emp_mothername` char(121) DEFAULT NULL,
-  `emp_address` longtext,
-  `emp_city` char(50) DEFAULT NULL,
-  `emp_state` char(50) DEFAULT NULL,
-  `emp_country` char(50) DEFAULT NULL,
-  `emp_designation` char(121) DEFAULT NULL,
-  `emp_pan` varchar(50) DEFAULT NULL,
-  `emp_pf` varchar(121) DEFAULT NULL,
+  `emp_fathername` char(121) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_mothername` char(121) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_address` longtext COLLATE utf8mb4_general_ci,
+  `emp_city` char(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_state` char(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_country` char(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_designation` char(121) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_pan` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_pf` varchar(121) COLLATE utf8mb4_general_ci DEFAULT NULL,
   `emp_doj` date DEFAULT NULL,
-  `emp_aadhaar` varchar(50) DEFAULT NULL,
-  `emp_esic_no` varchar(121) DEFAULT NULL,
-  `emp_emergency_no` varchar(50) DEFAULT NULL,
-  `emp_bank_name` char(121) DEFAULT NULL,
-  `emp_bank_acc_no` varchar(121) DEFAULT NULL,
-  `emp_bank_branch` varchar(121) DEFAULT NULL,
-  `emp_bank_ifsc_code` varchar(121) DEFAULT NULL,
-  `emp_device_id` varchar(255) DEFAULT NULL,
-  `emp_profile_photo` varchar(255) DEFAULT NULL,
-  `emp_wrong_pass_count` int(11) DEFAULT NULL,
-  `emp_status` int(11) DEFAULT NULL COMMENT '1-active,2-inactive,3-notice_period,4-Releived,5-delete',
-  `emp_created_by` int(11) DEFAULT NULL COMMENT '1-Super_admin,2-Admin,3-User',
+  `emp_aadhaar` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_esic_no` varchar(121) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_emergency_no` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_bank_name` char(121) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_bank_acc_no` varchar(121) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_bank_branch` varchar(121) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_bank_ifsc_code` varchar(121) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_device_id` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_profile_photo` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `emp_wrong_pass_count` int DEFAULT NULL,
+  `emp_status` int DEFAULT NULL COMMENT '1-active,2-inactive,3-notice_period,4-Releived,5-delete',
+  `emp_created_by` int DEFAULT NULL COMMENT '1-Super_admin,2-Admin,3-User',
   `emp_created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`emp_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `employees_mmp`
@@ -285,12 +286,12 @@ INSERT INTO `employees_mmp` (`emp_id`, `emp_dept_id`, `emp_type_id`, `emp_eid`, 
 
 DROP TABLE IF EXISTS `employee_type_mmp`;
 CREATE TABLE IF NOT EXISTS `employee_type_mmp` (
-  `et_id` int(11) NOT NULL AUTO_INCREMENT,
-  `et_name` char(50) NOT NULL,
-  `et_status` int(11) NOT NULL DEFAULT '1' COMMENT '1-Active,2-In-active',
+  `et_id` int NOT NULL AUTO_INCREMENT,
+  `et_name` char(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `et_status` int NOT NULL DEFAULT '1' COMMENT '1-Active,2-In-active',
   `et_created` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`et_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `employee_type_mmp`
@@ -308,12 +309,12 @@ INSERT INTO `employee_type_mmp` (`et_id`, `et_name`, `et_status`, `et_created`) 
 
 DROP TABLE IF EXISTS `expenses_master_mmp`;
 CREATE TABLE IF NOT EXISTS `expenses_master_mmp` (
-  `u_id` int(11) NOT NULL AUTO_INCREMENT,
-  `u_name` varchar(255) NOT NULL,
-  `status` int(11) DEFAULT '1' COMMENT '1-active, 2-inactive',
+  `u_id` int NOT NULL AUTO_INCREMENT,
+  `u_name` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `status` int DEFAULT '1' COMMENT '1-active, 2-inactive',
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`u_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `expenses_master_mmp`
@@ -333,21 +334,21 @@ INSERT INTO `expenses_master_mmp` (`u_id`, `u_name`, `status`, `created_at`) VAL
 
 DROP TABLE IF EXISTS `expenses_mmp`;
 CREATE TABLE IF NOT EXISTS `expenses_mmp` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `expense_head_id` int(11) NOT NULL,
-  `reference` varchar(25) NOT NULL,
-  `amount` int(11) NOT NULL,
-  `to_whom` varchar(255) NOT NULL,
-  `payment_mode` int(11) DEFAULT NULL COMMENT '1-cash, 2-online,3-rtgs,4-neft,5-cheque,6-upi',
+  `id` int NOT NULL AUTO_INCREMENT,
+  `expense_head_id` int NOT NULL,
+  `reference` varchar(25) COLLATE utf8mb4_general_ci NOT NULL,
+  `amount` int NOT NULL,
+  `to_whom` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `payment_mode` int DEFAULT NULL COMMENT '1-cash, 2-online,3-rtgs,4-neft,5-cheque,6-upi',
   `expenses_date` date NOT NULL,
-  `payment_status` int(11) DEFAULT NULL COMMENT '1-paid, 2-pending, 3-cancelled,\r\n4-delete\r\n',
-  `paid_by` varchar(191) DEFAULT NULL,
-  `notes` varchar(255) NOT NULL,
-  `attchments` varchar(255) NOT NULL,
-  `year_id` varchar(50) NOT NULL,
+  `payment_status` int DEFAULT NULL COMMENT '1-paid, 2-pending, 3-cancelled,\r\n4-delete\r\n',
+  `paid_by` varchar(191) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `notes` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `attchments` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `year_id` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `expenses_mmp`
@@ -364,12 +365,12 @@ INSERT INTO `expenses_mmp` (`id`, `expense_head_id`, `reference`, `amount`, `to_
 
 DROP TABLE IF EXISTS `gender_mmp`;
 CREATE TABLE IF NOT EXISTS `gender_mmp` (
-  `g_id` int(11) NOT NULL AUTO_INCREMENT,
-  `g_name` char(50) NOT NULL,
-  `g_status` int(11) NOT NULL DEFAULT '1',
+  `g_id` int NOT NULL AUTO_INCREMENT,
+  `g_name` char(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `g_status` int NOT NULL DEFAULT '1',
   `g_created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`g_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `gender_mmp`
@@ -388,12 +389,12 @@ INSERT INTO `gender_mmp` (`g_id`, `g_name`, `g_status`, `g_created`) VALUES
 
 DROP TABLE IF EXISTS `income_head_mmp`;
 CREATE TABLE IF NOT EXISTS `income_head_mmp` (
-  `ih_id` int(11) NOT NULL AUTO_INCREMENT,
-  `ih_name` varchar(191) NOT NULL,
-  `ih_status` int(11) NOT NULL DEFAULT '1' COMMENT '	1-active, 2-inactive',
+  `ih_id` int NOT NULL AUTO_INCREMENT,
+  `ih_name` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `ih_status` int NOT NULL DEFAULT '1' COMMENT '	1-active, 2-inactive',
   `ih_createdat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`ih_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `income_head_mmp`
@@ -415,20 +416,20 @@ INSERT INTO `income_head_mmp` (`ih_id`, `ih_name`, `ih_status`, `ih_createdat`) 
 
 DROP TABLE IF EXISTS `income_mmp`;
 CREATE TABLE IF NOT EXISTS `income_mmp` (
-  `i_id` int(11) NOT NULL AUTO_INCREMENT,
-  `i_ih_id` int(11) NOT NULL,
-  `i_invoice_number` varchar(191) NOT NULL,
-  `i_amount` varchar(191) NOT NULL,
-  `i_name` varchar(191) NOT NULL,
-  `i_payment_mode` int(11) DEFAULT NULL COMMENT '1-cash, 2-online,3-rtgs,4-neft,5-cheque,6-upi',
+  `i_id` int NOT NULL AUTO_INCREMENT,
+  `i_ih_id` int NOT NULL,
+  `i_invoice_number` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `i_amount` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `i_name` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `i_payment_mode` int DEFAULT NULL COMMENT '1-cash, 2-online,3-rtgs,4-neft,5-cheque,6-upi',
   `i_date` date NOT NULL,
-  `i_payment_status` int(11) DEFAULT NULL COMMENT '1-paid, 2-pending, 3-cancelled, 4-delete',
-  `i_desc` longtext NOT NULL,
-  `i_attchments` varchar(255) DEFAULT NULL,
-  `i_year_id` int(11) NOT NULL,
+  `i_payment_status` int DEFAULT NULL COMMENT '1-paid, 2-pending, 3-cancelled, 4-delete',
+  `i_desc` longtext COLLATE utf8mb4_general_ci NOT NULL,
+  `i_attchments` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `i_year_id` int NOT NULL,
   `i_created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`i_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `income_mmp`
@@ -445,17 +446,17 @@ INSERT INTO `income_mmp` (`i_id`, `i_ih_id`, `i_invoice_number`, `i_amount`, `i_
 
 DROP TABLE IF EXISTS `internship_mmp`;
 CREATE TABLE IF NOT EXISTS `internship_mmp` (
-  `i_id` int(11) NOT NULL AUTO_INCREMENT,
-  `i_position_name` varchar(191) NOT NULL,
-  `i_department` varchar(191) NOT NULL,
-  `i_about_company` longtext,
-  `i_description` longtext,
-  `i_requirement` longtext,
-  `i_other_info` longtext,
-  `i_status` int(11) DEFAULT NULL COMMENT '1-active, 2-inactive',
+  `i_id` int NOT NULL AUTO_INCREMENT,
+  `i_position_name` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `i_department` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `i_about_company` longtext COLLATE utf8mb4_general_ci,
+  `i_description` longtext COLLATE utf8mb4_general_ci,
+  `i_requirement` longtext COLLATE utf8mb4_general_ci,
+  `i_other_info` longtext COLLATE utf8mb4_general_ci,
+  `i_status` int DEFAULT NULL COMMENT '1-active, 2-inactive',
   `i_created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`i_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -465,18 +466,18 @@ CREATE TABLE IF NOT EXISTS `internship_mmp` (
 
 DROP TABLE IF EXISTS `job_mmp`;
 CREATE TABLE IF NOT EXISTS `job_mmp` (
-  `j_id` int(11) NOT NULL AUTO_INCREMENT,
-  `j_type` int(11) DEFAULT NULL COMMENT '1-job,2-internship',
-  `j_designation` varchar(191) NOT NULL,
-  `j_department` text NOT NULL,
-  `j_about_company` longtext,
-  `j_description` longtext,
-  `j_requirement` longtext,
-  `j_other_info` longtext,
-  `j_status` int(11) DEFAULT NULL COMMENT '1-active, 2-inactive,3-delete',
+  `j_id` int NOT NULL AUTO_INCREMENT,
+  `j_type` int DEFAULT NULL COMMENT '1-job,2-internship',
+  `j_designation` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `j_department` text COLLATE utf8mb4_general_ci NOT NULL,
+  `j_about_company` longtext COLLATE utf8mb4_general_ci,
+  `j_description` longtext COLLATE utf8mb4_general_ci,
+  `j_requirement` longtext COLLATE utf8mb4_general_ci,
+  `j_other_info` longtext COLLATE utf8mb4_general_ci,
+  `j_status` int DEFAULT NULL COMMENT '1-active, 2-inactive,3-delete',
   `j_created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`j_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `job_mmp`
@@ -495,21 +496,21 @@ INSERT INTO `job_mmp` (`j_id`, `j_type`, `j_designation`, `j_department`, `j_abo
 
 DROP TABLE IF EXISTS `leave_applied_mmp`;
 CREATE TABLE IF NOT EXISTS `leave_applied_mmp` (
-  `la_id` int(11) NOT NULL AUTO_INCREMENT,
-  `la_year_id` int(11) NOT NULL,
-  `la_type_id` int(11) NOT NULL,
-  `la_emp_id` int(11) NOT NULL,
-  `la_reason` char(100) NOT NULL,
-  `la_half_full_multi` int(11) NOT NULL,
+  `la_id` int NOT NULL AUTO_INCREMENT,
+  `la_year_id` int NOT NULL,
+  `la_type_id` int NOT NULL,
+  `la_emp_id` int NOT NULL,
+  `la_reason` char(100) COLLATE utf8mb4_general_ci NOT NULL,
+  `la_half_full_multi` int NOT NULL,
   `la_start_date` date NOT NULL,
   `la_end_date` date NOT NULL,
-  `la_total` varchar(100) NOT NULL,
-  `la_remark` varchar(181) DEFAULT NULL,
-  `la_added_by` int(11) NOT NULL COMMENT '1-admin,2-emp',
-  `la_status` int(11) NOT NULL COMMENT '0-pending,1-accept,2-reject',
+  `la_total` varchar(100) COLLATE utf8mb4_general_ci NOT NULL,
+  `la_remark` varchar(181) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `la_added_by` int NOT NULL COMMENT '1-admin,2-emp',
+  `la_status` int NOT NULL COMMENT '0-pending,1-accept,2-reject',
   `la_created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`la_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `leave_applied_mmp`
@@ -527,14 +528,14 @@ INSERT INTO `leave_applied_mmp` (`la_id`, `la_year_id`, `la_type_id`, `la_emp_id
 
 DROP TABLE IF EXISTS `leave_type_mmp`;
 CREATE TABLE IF NOT EXISTS `leave_type_mmp` (
-  `lt_id` int(11) NOT NULL AUTO_INCREMENT,
-  `lt_name` char(50) NOT NULL,
-  `lt_code` varchar(50) DEFAULT NULL,
-  `lt_desc` longtext,
-  `lt_status` int(11) NOT NULL DEFAULT '1' COMMENT '1-Active,2-In-Active',
+  `lt_id` int NOT NULL AUTO_INCREMENT,
+  `lt_name` char(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `lt_code` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `lt_desc` longtext COLLATE utf8mb4_general_ci,
+  `lt_status` int NOT NULL DEFAULT '1' COMMENT '1-Active,2-In-Active',
   `lt_created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`lt_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `leave_type_mmp`
@@ -553,13 +554,13 @@ INSERT INTO `leave_type_mmp` (`lt_id`, `lt_name`, `lt_code`, `lt_desc`, `lt_stat
 
 DROP TABLE IF EXISTS `new_leave_assign_mmp`;
 CREATE TABLE IF NOT EXISTS `new_leave_assign_mmp` (
-  `l_assign_id` int(5) NOT NULL AUTO_INCREMENT,
-  `l_assign_yearid` int(5) NOT NULL,
-  `l_assign_e_id` int(5) NOT NULL,
-  `l_assign_type_id` int(5) NOT NULL,
-  `l_assign_count` int(5) NOT NULL,
+  `l_assign_id` int NOT NULL AUTO_INCREMENT,
+  `l_assign_yearid` int NOT NULL,
+  `l_assign_e_id` int NOT NULL,
+  `l_assign_type_id` int NOT NULL,
+  `l_assign_count` int NOT NULL,
   PRIMARY KEY (`l_assign_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `new_leave_assign_mmp`
@@ -578,13 +579,13 @@ INSERT INTO `new_leave_assign_mmp` (`l_assign_id`, `l_assign_yearid`, `l_assign_
 
 DROP TABLE IF EXISTS `new_leave_year`;
 CREATE TABLE IF NOT EXISTS `new_leave_year` (
-  `l_year_id` int(5) NOT NULL AUTO_INCREMENT,
-  `l_year_name` varchar(100) NOT NULL,
+  `l_year_id` int NOT NULL AUTO_INCREMENT,
+  `l_year_name` varchar(100) COLLATE utf8mb4_general_ci NOT NULL,
   `l_start_date` date NOT NULL,
   `l_end_date` date NOT NULL,
-  `l_empid` int(11) DEFAULT NULL,
+  `l_empid` int DEFAULT NULL,
   PRIMARY KEY (`l_year_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `new_leave_year`
@@ -601,12 +602,12 @@ INSERT INTO `new_leave_year` (`l_year_id`, `l_year_name`, `l_start_date`, `l_end
 
 DROP TABLE IF EXISTS `salary_master_mmp`;
 CREATE TABLE IF NOT EXISTS `salary_master_mmp` (
-  `sm_id` int(11) NOT NULL AUTO_INCREMENT,
-  `sm_name` char(50) NOT NULL,
-  `sm_status` int(11) DEFAULT NULL COMMENT '1-Earning,2-Deduction',
+  `sm_id` int NOT NULL AUTO_INCREMENT,
+  `sm_name` char(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `sm_status` int DEFAULT NULL COMMENT '1-Earning,2-Deduction',
   `sm_created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`sm_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `salary_master_mmp`
@@ -635,15 +636,15 @@ INSERT INTO `salary_master_mmp` (`sm_id`, `sm_name`, `sm_status`, `sm_created`) 
 
 DROP TABLE IF EXISTS `salary_mmp`;
 CREATE TABLE IF NOT EXISTS `salary_mmp` (
-  `s_id` int(11) NOT NULL AUTO_INCREMENT,
-  `s_eid` int(11) NOT NULL,
-  `s_ss_id` int(11) NOT NULL,
+  `s_id` int NOT NULL AUTO_INCREMENT,
+  `s_eid` int NOT NULL,
+  `s_ss_id` int NOT NULL,
   `s_date_month` date NOT NULL,
-  `s_amount` varchar(191) NOT NULL,
-  `s_random` varchar(50) DEFAULT NULL,
+  `s_amount` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `s_random` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
   `s_created_at` timestamp NOT NULL,
   PRIMARY KEY (`s_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=157 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=157 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `salary_mmp`
@@ -711,12 +712,12 @@ INSERT INTO `salary_mmp` (`s_id`, `s_eid`, `s_ss_id`, `s_date_month`, `s_amount`
 
 DROP TABLE IF EXISTS `salary_setting_mmp`;
 CREATE TABLE IF NOT EXISTS `salary_setting_mmp` (
-  `ss_id` int(11) NOT NULL AUTO_INCREMENT,
-  `ss_eid` int(11) NOT NULL,
-  `ss_sm_id` int(11) NOT NULL,
-  `ss_amount` varchar(191) NOT NULL,
+  `ss_id` int NOT NULL AUTO_INCREMENT,
+  `ss_eid` int NOT NULL,
+  `ss_sm_id` int NOT NULL,
+  `ss_amount` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
   PRIMARY KEY (`ss_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=66 DEFAULT CHARSET=utf8mb4;
+) ENGINE=MyISAM AUTO_INCREMENT=66 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `salary_setting_mmp`
@@ -771,14 +772,14 @@ INSERT INTO `salary_setting_mmp` (`ss_id`, `ss_eid`, `ss_sm_id`, `ss_amount`) VA
 
 DROP TABLE IF EXISTS `user_active_tokens`;
 CREATE TABLE IF NOT EXISTS `user_active_tokens` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `user_id` int(11) NOT NULL,
-  `token` varchar(255) DEFAULT NULL,
-  `fcm_token` varchar(255) DEFAULT NULL,
-  `who` varchar(20) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `token` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `fcm_token` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `who` varchar(20) COLLATE utf8mb4_general_ci DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
