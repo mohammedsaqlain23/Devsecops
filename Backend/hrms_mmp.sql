@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Feb 06, 2026 at 06:54 PM
+-- Generation Time: Feb 06, 2026 at 06:57 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.3.28
 
@@ -29,7 +29,6 @@ SET time_zone = "+00:00";
 
 DROP TABLE IF EXISTS `admin_users_mmp`;
 CREATE TABLE IF NOT EXISTS `admin_users_mmp` (
-  `au_email` varchar(200) NOT NULL,
   `au_id` int NOT NULL AUTO_INCREMENT,
   `au_name` char(100) COLLATE utf8mb4_general_ci NOT NULL,
   `au_email` varchar(200) COLLATE utf8mb4_general_ci NOT NULL,
