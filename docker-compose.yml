@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  hrms:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    environment:
+      DB_HOST: mysql
+      DB_USER: hrmsuser
+      DB_PASS: hrmspass
+      DB_NAME: hrms
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: hrms
+      MYSQL_USER: hrmsuser
+      MYSQL_PASSWORD: hrmspass
+      MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./Backend/hrms_mmp.sql:/docker-entrypoint-initdb.d/hrms.sql
+
+volumes:
+  mysql_data:
