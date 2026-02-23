@@ -6,7 +6,8 @@ on:
       - main
 
 jobs:
-  build-deploy:
+
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -22,6 +23,13 @@ jobs:
     - name: Push Image
       run: docker push saqlain023/hrms-app:latest
 
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production   # 🔥 THIS TRIGGERS APPROVAL GATE
+
+    steps:
     - name: Azure Login
       uses: azure/login@v1
       with:
